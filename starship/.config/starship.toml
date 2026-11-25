@@ -16,7 +16,6 @@ $git_status\
 $status\
 $cmd_duration\
 $fill\
-$kubernetes\
 $line_break\
 $character\
 """
@@ -36,7 +35,7 @@ truncate_to_repo = true
 [git_branch]
 symbol = "\uf418"
 style = "fg:sky bg:surface1"
-format = "[at ](overlay1)[\ueba1](text)[  on ](overlay1)[\ue0b6](surface1)[$symbol $branch(:$remote_branch)]($style)"
+format = "(overlay1)[\ueba1](text)[  ](overlay1)[\ue0b6](surface1)[$symbol $branch(:$remote_branch)]($style)"
 
 [git_state]
 style = "fg:sky bg:surface1"
@@ -87,7 +86,7 @@ vimcmd_symbol = "[:](mauve)"
 disabled = false
 style = "bold #A78BFA"
 symbol = "\ue81d"
-format = "[$symbol $context(/$namespace)]($style)"
+format = "[$symbol $context(/$namespace) ]($style)"
 
 [aws]
 disabled = false

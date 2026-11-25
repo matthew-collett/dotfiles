@@ -14,9 +14,10 @@ which stays exactly as I gave it:
 - `<name>`: the ticket key verbatim + a short kebab slug when a tracker's set, else just a short slug.
   I name the ticket; if a tracker's set and I didn't give a key, ask for it.
 
-Cross-repo work: one plan per repo, each under its own `<dirs.plans>/<repo>/`, never one combined
-file. Each opens with a one-line `Scope:` note cross-referencing the sibling plans. Split clearly
-separable pieces of work into their own plans too.
+Exactly one plan per repo per task: all of a task's work in a repo goes in that repo's single plan,
+however separable it seems. Cross-repo work: one plan per repo, each under its own
+`<dirs.plans>/<repo>/`, never one combined file. Each opens with a one-line `Scope:` note
+cross-referencing the sibling plans.
 
 If the file already exists, append `-2`/`-3`, never clobber a past plan. Print the full path(s)
 when done. Touch only the plan file(s) for this request.
