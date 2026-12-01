@@ -171,6 +171,7 @@
   "verbose": false,
   "preferredNotifChannel": "notifications_disabled",
   "autoCompactEnabled": true,
+  "idleCompaction": false,
   "autoScrollEnabled": true,
   "fileCheckpointingEnabled": true,
   "remoteControlAtStartup": false,
@@ -186,7 +187,6 @@
   "remoteControlNotifEnabled": true,
   "notificationVerbosity": "minimal",
   "workflowKeyboardTriggerEnabled": false,
-  "idleCompaction": false,
   "omcHud": {
     "elements": {
       "cwd": true,
