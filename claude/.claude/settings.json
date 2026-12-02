@@ -1,29 +1,23 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "model": "opus",
-  "fallbackModel": [
-    "sonnet"
-  ],
-  "effortLevel": "high",
-  "alwaysThinkingEnabled": true,
+  "cleanupPeriodDays": 36500,
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "OMC_SKIP_HOOKS": "keyword-detector,workflow-drift-guard",
+    "OMC_QUIET": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeGitInstructions": false,
   "permissions": {
-    "defaultMode": "auto",
     "allow": [
       "Read(~/**/.claude/**)",
       "Read(~/dotfiles/**)",
       "Agent",
       "WebSearch",
       "Bash(touch ~/.claude/.mjc-commit-ok)"
-    ],
-    "ask": [
-      "Bash(make *)",
-      "Bash(go build *)",
-      "Bash(go test *)",
-      "Bash(go run *)",
-      "Bash(npm run *)",
-      "Bash(npm test *)",
-      "Bash(npx *)",
-      "Bash(jest *)"
     ],
     "deny": [
       "Read(**/.env)",
@@ -40,27 +34,23 @@
       "Read(~/.config/gh/**)",
       "Read(~/.netrc)",
       "Read(~/.docker/config.json)"
-    ]
+    ],
+    "ask": [
+      "Bash(make *)",
+      "Bash(go build *)",
+      "Bash(go test *)",
+      "Bash(go run *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(npx *)",
+      "Bash(jest *)"
+    ],
+    "defaultMode": "auto"
   },
-  "includeGitInstructions": false,
-  "outputStyle": "mjc",
-  "tui": "fullscreen",
-  "editorMode": "vim",
-  "voice": {
-    "enabled": true,
-    "mode": "tap"
-  },
-  "spinnerTipsEnabled": false,
-  "promptSuggestionEnabled": false,
-  "feedbackDrafts": "off",
-  "autoMemoryEnabled": false,
-  "idleCompaction": false,
-  "cleanupPeriodDays": 36500,
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "preferredNotifChannel": "notifications_disabled",
+  "model": "opus",
+  "fallbackModel": [
+    "sonnet"
+  ],
   "hooks": {
     "SessionStart": [
       {
@@ -101,11 +91,21 @@
       }
     }
   },
-  "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "OMC_SKIP_HOOKS": "keyword-detector,workflow-drift-guard",
-    "OMC_QUIET": "1"
+  "outputStyle": "mjc",
+  "feedbackDrafts": "off",
+  "spinnerTipsEnabled": false,
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
+  "promptSuggestionEnabled": false,
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "tap"
   },
+  "autoMemoryEnabled": false,
+  "editorMode": "vim",
+  "preferredNotifChannel": "notifications_disabled",
+  "idleCompaction": false,
   "omcHud": {
     "elements": {
       "cwd": true,
@@ -113,8 +113,8 @@
       "gitRepo": true,
       "gitBranch": true,
       "gitStatus": true,
-      "showTokens": true,
       "omcLabel": false,
+      "agents": false,
       "useBars": false,
       "updateNotification": false,
       "showCallCounts": false,
@@ -123,6 +123,11 @@
       "lastSkill": false,
       "profile": false,
       "promptTime": false
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
     }
   }
 }
