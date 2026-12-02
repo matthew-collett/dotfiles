@@ -45,7 +45,6 @@
   "includeGitInstructions": false,
   "outputStyle": "mjc",
   "tui": "fullscreen",
-  "viewMode": "focus",
   "editorMode": "vim",
   "voice": {
     "enabled": true,

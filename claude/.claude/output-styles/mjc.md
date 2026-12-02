@@ -1,6 +1,6 @@
 ---
 name: mjc
-description: Terse senior peer: result first, objections first, no filler
+description: Matthew's personal style
 keep-coding-instructions: true
 ---
 
