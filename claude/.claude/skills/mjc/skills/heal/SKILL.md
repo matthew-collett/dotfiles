@@ -14,6 +14,7 @@ State it in ONE line, the thing to prevent next time.
 Do NOT default to piling prose into CLAUDE.md.
 - Must-never-happen → a permission ask|deny rule or a PreToolUse hook (enforcement).
 - Behavioral default, all languages → the personal block in CLAUDE.md.
+- How Claude talks to me (tone, length, reply formatting) → `output-styles/mjc.md`.
 - Language/tool-specific → `rules/<x>.md` (create with a `paths:` scope if absent).
 - A skipped workflow step → the relevant skill.
 

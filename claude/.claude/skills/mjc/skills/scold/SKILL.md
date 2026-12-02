@@ -7,8 +7,8 @@ disable-model-invocation: true
 $ARGUMENTS is my complaint, often empty ("you know what you did").
 
 ## 1. Find the violation
-Check what you just did/said against my instructions, CLAUDE.md, `rules/*.md`, and the active
-skill. Name the exact rule and quote it. If $ARGUMENTS points at it, start there.
+Check what you just did/said against my instructions, CLAUDE.md, `output-styles/mjc.md`,
+`rules/*.md`, and the active skill. Name the exact rule and quote it. If $ARGUMENTS points at it, start there.
 
 ## 2. If you can't tell, ask
 Not sure what you did wrong? ASK. Don't invent a violation to look responsive, and don't guess.
@@ -18,5 +18,5 @@ If the violation and its fix are both clear, fix it now, undo/redo it correctly,
 the right fix is ambiguous, propose it and wait.
 
 ## 4. Keep it terse
-Name the rule, fix it, done. No groveling. This fixes the one instance; if it keeps happening, the
+Name the rule, fix it, done. This fixes the one instance; if it keeps happening, the
 fix belongs at the framework level (change the rule), a separate, deliberate pass.
