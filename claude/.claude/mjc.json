@@ -1,5 +1,4 @@
 {
   "commit": { "pattern": "conventional" },
-  "tracker": { "type": "none", "url": "" },
-  "vault": ""
+  "tracker": { "type": "none", "url": "" }
 }

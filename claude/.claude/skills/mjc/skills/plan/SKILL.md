@@ -16,7 +16,7 @@ Read the code before asking anything. Then ask one question at a time, and only 
 - State your assumptions, and challenge my request where it's weak. Don't agree by default.
 
 ## Where plans go
-Each task gets a folder `<vault>/plans/<KEY>/` with its task definition, `<KEY>.md`, and one plan per repo, `<repo>.md`. KEY is the ticket key, or a short slug when there's no ticket.
+Each task gets a folder in the vault, `plans/<KEY>/`, with its task definition, `<KEY>.md`, and one plan per repo, `<repo>.md`. KEY is the ticket key, or a short slug when there's no ticket.
 
 ## Task definition
     ---

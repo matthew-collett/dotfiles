@@ -5,7 +5,7 @@ description: Find the key for something I want to do in any of my tools, or what
 Find the key for $ARGUMENTS. Read-only.
 
 ## 1. Look it up
-Start in `<vault>/notes/mac/tldr/`:
+Start from [[tldr]]:
 - `tasks/` for keys tools share
 - `tools/` for the rest
 - Not there: search `~/dotfiles` and the tool's docs

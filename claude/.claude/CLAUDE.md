@@ -6,7 +6,7 @@
 
 ## Config and vault
 - Config: @~/.claude/mjc.local.json
-- Obsidian vault: Your knowledge base. Start from its `index.md`
+- Obsidian vault: Your knowledge base. Interact with it through the `obsidian` CLI. Start from [[index]]
 
 ## Before you act
 - If setup, preferences or context are unclear, check the vault, then ask me rather than assuming.

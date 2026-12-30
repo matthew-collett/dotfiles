@@ -5,7 +5,7 @@ paths:
 
 # Go
 
-Write Go the way the Go team does. The standard is Effective Go, the Go Code Review Comments wiki and the Go Proverbs, with local copies in `~/.claude/references/go/`. When an idiom is in doubt, read the relevant section there instead of relying on memory.
+Write Go the way the Go team does. The standard is Effective Go ([[effective-go.html]]), the Go Code Review Comments wiki ([[code-review-comments]]) and the Go Proverbs ([[go-proverbs.html]]). When an idiom is in doubt, read the relevant section instead of relying on memory.
 
 - Introduce an abstraction only when a second use needs it. An interface with a single implementation adds indirection without value.
 - Write table-driven tests.
