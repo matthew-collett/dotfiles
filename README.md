@@ -9,8 +9,8 @@ cd ~/dotfiles
 bash install.sh --vault ~/path-to-vault
 ```
 
-## Additional settings
-These have to be set by hand.
+## Additional configuration
+These cannot be scripted or configured and must be manually set up
 
 ### Hyper key
 Caps Lock is one of the most ergonomic but useless keys on a keyboard. It is often useful to remap this as an extra modifier to create shortcuts.
@@ -18,8 +18,8 @@ Caps Lock is one of the most ergonomic but useless keys on a keyboard. It is oft
 In [Raycast](https://manual.raycast.com/hyper-key), set `Settings > Keyboard > Hyper Key` to Caps Lock
 > Quick Press to Trigger Escape maps a single tap to escape (very handy) and Include Shift off omits shift from the modifier (avoids macOS conflicts)
 
-### Git identity
-Set your git identity in `~/.gitconfig.local`:
+### Git
+Set git identity in `~/.gitconfig.local`:
 ```ini
 [user]
 	name = Your Name
