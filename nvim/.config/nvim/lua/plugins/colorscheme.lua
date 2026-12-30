@@ -1,11 +1,20 @@
 vim.pack.add({
-    "https://github.com/olivercederborg/poimandres.nvim",
-    { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
-    { src = "https://github.com/bluz71/vim-moonfly-colors", name = "moonfly" },
+  "https://github.com/aktersnurra/no-clown-fiesta.nvim",
 })
 
-local poimandres = require("poimandres")
-poimandres.setup({
-    disable_background = true,
+require("no-clown-fiesta").setup({
+  transparent = true,
 })
-vim.cmd.colorscheme("poimandres")
+vim.cmd.colorscheme("no-clown-fiesta")
+
+-- theme still uses pre-0.10 capture names
+local renamed = {
+  ["@constant.builtin"] = "@const.builtin",
+  ["@constant.macro"] = "@const.macro",
+  ["@markup.heading"] = "@markup.title",
+  ["@markup.raw"] = "@markup.literal",
+  ["@string.special.url"] = "@text.uri",
+}
+for group, target in pairs(renamed) do
+  vim.api.nvim_set_hl(0, group, { link = target })
+end

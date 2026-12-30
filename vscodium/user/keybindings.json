@@ -1,0 +1,15 @@
+[
+  { "key": "cmd+p", "command": "-workbench.action.quickOpen" },
+  { "key": "cmd+p", "command": "workbench.action.showCommands" },
+  { "key": "ctrl+b g", "command": "workbench.action.terminal.toggleTerminal" },
+  { "key": "ctrl+b b", "command": "workbench.action.toggleSidebarVisibility" },
+  { "key": "ctrl+b e", "command": "workbench.action.focusSideBar", "when": "!sideBarFocus" },
+  { "key": "ctrl+b e", "command": "workbench.action.focusActiveEditorGroup", "when": "sideBarFocus" },
+  { "key": "ctrl+y", "command": "acceptSelectedSuggestion", "when": "suggestWidgetVisible && textInputFocus" },
+  { "key": "cmd+e", "command": "-actions.findWithSelection" },
+  {
+    "key": "cmd+e",
+    "command": "markdown.togglePreview",
+    "when": "!terminalFocus && ((editorFocus && resourceLangId =~ /^(markdown|prompt|instructions|chatagent|skill)$/ && !notebookEditorFocused) || activeCustomEditorId == 'vscode.markdown.preview.editor')"
+  }
+]

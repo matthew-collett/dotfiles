@@ -1,0 +1,23 @@
+{
+  "id": "palette",
+  "dark": true,
+  "fg": "#e0e1e4",
+  "bg": "#101010",
+  "cursor": "#e0e1e4",
+  "black": "#151515",
+  "red": "#b46958",
+  "green": "#90a959",
+  "yellow": "#f4bf75",
+  "blue": "#bad7ff",
+  "purple": "#aa759f",
+  "cyan": "#88afa2",
+  "white": "#e1e1e1",
+  "bright_black": "#727272",
+  "bright_red": "#7e97ab",
+  "bright_green": "#90a959",
+  "bright_yellow": "#f4bf75",
+  "bright_blue": "#bad7ff",
+  "bright_purple": "#aa759f",
+  "bright_cyan": "#88afa2",
+  "bright_white": "#afafaf"
+}

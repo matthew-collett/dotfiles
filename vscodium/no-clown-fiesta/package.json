@@ -1,0 +1,31 @@
+{
+  "name": "no-clown-fiesta",
+  "displayName": "No Clown Fiesta",
+  "description": "No Clown Fiesta, mapped from the nvim colorscheme's palette and highlight groups",
+  "version": "1.0.0",
+  "publisher": "mjc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/matthew-collett/dotfiles.git",
+    "directory": "vscodium/no-clown-fiesta"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "files": [
+    "themes"
+  ],
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "No Clown Fiesta",
+        "uiTheme": "vs-dark",
+        "path": "./themes/no-clown-fiesta.json"
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@
   "showIndentGuide": false,
   "promptDelete": false,
   "propertiesInDocument": "source",
-  "livePreview": false,
+  "livePreview": true,
   "newFileLocation": "folder",
   "newFileFolderPath": "notes",
   "attachmentFolderPath": "attachments",
@@ -19,5 +19,6 @@
   "trashOption": "local",
   "settingsPopoutWindow": false,
   "readableLineLength": false,
-  "strictLineBreaks": false
+  "strictLineBreaks": false,
+  "rightToLeft": false
 }

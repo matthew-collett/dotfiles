@@ -3,21 +3,15 @@ paths:
   - "**/*.{ts,tsx}"
 ---
 
-# TypeScript / React
+# TypeScript and React
 
-Lens: modern react.dev + "make impossible states unrepresentable." Clarity over cleverness.
-Match the repo's React/TS version and existing idioms.
+Match the repo's TypeScript and React versions and existing idioms.
 
-- Strict TS. No `any`, narrow from `unknown`, or use `never`. `as`/`!` only at real boundaries,
-  and make them explicit.
-- `interface` for object/prop shapes, `type` for unions and aliases.
-- Model nullability explicitly (`string | null`) and handle it, optional chaining, `??`.
-- Make illegal states unrepresentable: discriminated unions over scattered optional fields/booleans.
-- Components: arrow functions, props destructured inline from a typed interface. No `React.FC`.
-- Prefer derived state (compute in render or `useMemo`) over syncing with `useEffect`, effects
-  are an escape hatch, not the default tool.
-- Custom hooks are an API boundary: one concern, typed input/output, return a named object.
-- Honest, complete hook dependency arrays, never silence `exhaustive-deps`.
-- Type event handlers and refs with React's own types; don't hand-roll them.
-- Prettier/ESLint are truth, match them, don't fight them.
-- Push back on non-idiomatic patterns even when the file already does them.
+- Keep types strict: avoid `any`, narrow from `unknown`, and model nullability explicitly. Use `as` and `!` only at real boundaries, where the reason is visible.
+- Use `interface` for object and prop shapes, and `type` for unions and aliases.
+- Prefer discriminated unions over scattered optional fields and booleans, so impossible states can't be represented.
+- Write components as arrow functions with props destructured from a typed interface, without `React.FC`.
+- Derive state during render or with `useMemo` instead of syncing it with `useEffect`. Effects are for synchronizing with external systems.
+- Give each custom hook one concern, typed inputs and outputs, and a named object as its return value.
+- Keep hook dependency arrays complete rather than silencing `exhaustive-deps`.
+- Type event handlers and refs with React's own types.

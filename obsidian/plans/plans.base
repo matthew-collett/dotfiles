@@ -1,0 +1,44 @@
+filters:
+  and:
+    - file.inFolder("plans")
+    - file.ext == "md"
+formulas:
+  link: file.asLink(title)
+  finished: file.hasProperty("done")
+  ticket: if(ticket, ticket, "-")
+  done: if(done, done, "-")
+properties:
+  formula.finished:
+    displayName: " "
+  formula.ticket:
+    displayName: ticket
+  formula.done:
+    displayName: done
+views:
+  - type: table
+    name: tasks
+    filters:
+      and:
+        - file.folder.endsWith(file.basename)
+    order:
+      - formula.finished
+      - formula.link
+      - formula.ticket
+      - formula.done
+      - created
+    sort:
+      - property: formula.finished
+        direction: ASC
+      - property: created
+        direction: DESC
+    columnSize:
+      formula.link: 425
+  - type: table
+    name: plans
+    filters:
+      and:
+        - file.folder == this.file.folder
+        - file.path != this.file.path
+    order:
+      - file.name
+      - file.mtime

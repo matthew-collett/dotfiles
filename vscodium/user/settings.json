@@ -1,0 +1,284 @@
+{
+  // theme and fonts
+  "workbench.colorTheme": "No Clown Fiesta",
+  "editor.fontFamily": "JetBrainsMonoNL Nerd Font",
+  "editor.fontSize": 14,
+  "workbench.experimental.fontFamily": "JetBrainsMonoNL Nerd Font",
+  "workbench.experimental.fontSize": 14,
+
+  // layout
+  "workbench.activityBar.location": "hidden",
+  "window.commandCenter": false,
+  "window.title": "${activeEditorMedium} ${dirty}",
+  "workbench.browser.showInTitleBar": false,
+  "workbench.layoutControl.enabled": false,
+  "workbench.sideBar.location": "right",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.editor.showTabs": "none",
+  "workbench.startupEditor": "none",
+  "workbench.tree.enableStickyScroll": false,
+  "breadcrumbs.enabled": false,
+  "editor.minimap.enabled": false,
+  "editor.scrollbar.horizontal": "hidden",
+  "editor.hideCursorInOverviewRuler": true,
+
+  // editor
+  "editor.lineNumbers": "relative",
+  "editor.cursorSurroundingLines": 8,
+  "editor.cursorStyle": "block",
+  "editor.occurrencesHighlight": "off",
+  "editor.cursorBlinking": "solid",
+  "editor.selectionHighlight": false,
+  "editor.matchBrackets": "never",
+  "editor.renderWhitespace": "none",
+  "editor.stickyScroll.enabled": false,
+  "editor.accessibilitySupport": "off",
+  "editor.lightbulb.enabled": "off",
+  "editor.gotoLocation.multipleDefinitions": "goto",
+  "editor.gotoLocation.multipleTypeDefinitions": "goto",
+  "editor.gotoLocation.multipleDeclarations": "goto",
+  "editor.gotoLocation.multipleImplementations": "goto",
+
+  // files and explorer
+  "files.trimTrailingWhitespace": true,
+  "files.trimFinalNewlines": true,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.compactFolders": false,
+
+  // git
+  "git.openRepositoryInParentFolders": "never",
+  "git.confirmSync": false,
+  "scm.diffDecorations": "gutter",
+
+  // terminal
+  "terminal.integrated.initialHint": false,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.copyOnSelection": true,
+
+  // app
+  "security.workspace.trust.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "update.showReleaseNotes": false,
+  "chat.disableAIFeatures": true,
+
+  // languages
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "shfmt.executableArgs": ["-i", "2", "-ci", "-bn", "-sr"],
+  "shellcheck.executablePath": "/opt/homebrew/bin/shellcheck",
+  "stylua.styluaPath": "/opt/homebrew/bin/stylua",
+  "prettier.requireConfig": true,
+  "[css][html][javascript][javascriptreact][typescript][typescriptreact][json][jsonc][yaml][dockercompose]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "files.trimTrailingWhitespace": false
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "[c][cpp]": {
+    "editor.tabSize": 2
+  },
+  "[lua]": {
+    "editor.defaultFormatter": "JohnnyMorganz.stylua",
+    "editor.tabSize": 2
+  },
+  "Lua.runtime.version": "LuaJIT",
+  "Lua.workspace.library": ["/opt/homebrew/share/nvim/runtime"],
+  "Lua.workspace.checkThirdParty": false,
+  "luau-lsp.platform.type": "standard",
+  "luau-lsp.analyzeLuaFiles": false,
+  "luau-lsp.sourcemap.enabled": false,
+  "luau-lsp.fflags.enableNewSolver": true,
+  "luau-lsp.types.definitionFiles": {
+    "@omniwm": "~/.config/omniwm/omniwm-config.d.luau",
+    "@omniwmshell": "~/.config/omniwm/shell/omniwm.d.luau"
+  },
+  "files.associations": {
+    "*.lua": "lua",
+    "**/.claude/**/SKILL.md": "markdown",
+    "**/.claude/rules/**/*.md": "markdown",
+    "**/.claude/**/agents/*.md": "markdown"
+  },
+  "go.toolsManagement.checkForUpdates": "off",
+  "go.alternateTools": {
+    "gopls": "/opt/homebrew/bin/gopls",
+    "golangci-lint-v2": "/opt/homebrew/bin/golangci-lint",
+    "goimports": "/opt/homebrew/bin/goimports"
+  },
+  "go.lintTool": "golangci-lint-v2",
+  "go.formatTool": "goimports",
+  "gopls": {
+    "ui.semanticTokens": false
+  },
+  // the Go extension turns these on for Go by default
+  "[go]": {
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "never"
+    }
+  },
+
+  // vim
+  "vim.leader": "<space>",
+  "vim.useSystemClipboard": true,
+  "vim.hlsearch": true,
+  "vim.highlightedyank.enable": true,
+  "vim.cursorStylePerMode.insert": "block",
+  "vim.handleKeys": { "<C-b>": false },
+  "vim.normalModeKeyBindingsNonRecursive": [
+    { "before": ["<leader>", "d"], "after": ["\"", "_", "d"] },
+    { "before": ["<Esc>"], "commands": [":nohl"] },
+    { "before": ["J"], "after": ["m", "z", "J", "`", "z"] },
+    { "before": ["<C-d>"], "after": ["<C-d>", "z", "z"] },
+    { "before": ["<C-u>"], "after": ["<C-u>", "z", "z"] },
+    { "before": ["n"], "after": ["n", "z", "z"] },
+    { "before": ["N"], "after": ["N", "z", "z"] },
+    { "before": ["<leader>", "s"], "commands": ["editor.action.changeAll"] },
+    { "before": ["<leader>", "c", "p"], "commands": ["copyFilePath"] },
+    {
+      "before": ["<leader>", "p", "f"],
+      "commands": ["workbench.action.quickOpen"]
+    },
+    {
+      "before": ["<leader>", "p", "g"],
+      "commands": ["workbench.action.findInFiles"]
+    },
+    {
+      "before": ["<leader>", "p", "w"],
+      "commands": [
+        "editor.action.addSelectionToNextFindMatch",
+        "workbench.action.findInFiles"
+      ]
+    },
+    {
+      "before": ["<leader>", "f"],
+      "commands": ["editor.action.formatDocument"]
+    },
+    {
+      "before": ["<leader>", "c", "r"],
+      "commands": [
+        "workbench.files.action.showActiveFileInExplorer",
+        "renameFile"
+      ]
+    },
+    {
+      "before": ["<leader>", "b", "d"],
+      "commands": ["workbench.action.closeActiveEditor"]
+    },
+    {
+      "before": ["<leader>", "x", "p"],
+      "commands": ["workbench.actions.view.problems"]
+    },
+    {
+      "before": ["<leader>", "x", "f"],
+      "commands": [
+        "workbench.actions.view.problems",
+        "workbench.actions.workbench.panel.markers.view.toggleActiveFile"
+      ]
+    },
+    {
+      "before": ["-"],
+      "commands": ["workbench.files.action.showActiveFileInExplorer"]
+    },
+    { "before": ["<C-h>"], "commands": ["workbench.action.navigateLeft"] },
+    { "before": ["<C-j>"], "commands": ["workbench.action.navigateDown"] },
+    { "before": ["<C-k>"], "commands": ["workbench.action.navigateUp"] },
+    { "before": ["<C-l>"], "commands": ["workbench.action.navigateRight"] },
+    { "before": ["s", "j"], "commands": ["editor.action.joinLines"] },
+    {
+      "before": ["]", "h"],
+      "commands": ["workbench.action.editor.nextChange"]
+    },
+    {
+      "before": ["[", "h"],
+      "commands": ["workbench.action.editor.previousChange"]
+    },
+    { "before": ["g", "h"], "commands": ["git.stageSelectedRanges"] },
+    { "before": ["g", "H"], "commands": ["git.revertSelectedRanges"] },
+    { "before": ["]", "d"], "commands": ["editor.action.marker.next"] },
+    { "before": ["[", "d"], "commands": ["editor.action.marker.prev"] },
+    { "before": ["K"], "commands": ["editor.action.showHover"] },
+    { "before": ["g", "d"], "commands": ["editor.action.revealDefinition"] },
+    { "before": ["g", "r", "n"], "commands": ["editor.action.rename"] },
+    { "before": ["g", "r", "r"], "commands": ["editor.action.goToReferences"] },
+    { "before": ["g", "r", "a"], "commands": ["editor.action.quickFix"] },
+    {
+      "before": ["g", "r", "i"],
+      "commands": ["editor.action.goToImplementation"]
+    },
+    {
+      "before": ["g", "r", "t"],
+      "commands": ["editor.action.goToTypeDefinition"]
+    },
+    { "before": ["g", "O"], "commands": ["workbench.action.gotoSymbol"] },
+    { "before": ["s", "a"], "after": ["y", "s"] },
+    { "before": ["s", "d"], "after": ["d", "s"] },
+    { "before": ["s", "r"], "after": ["c", "s"] },
+    {
+      "before": ["<leader>", "-"],
+      "commands": ["workbench.files.action.showActiveFileInExplorer"]
+    },
+    { "before": ["<leader>", "e"], "commands": ["markdown.togglePreview"] },
+    {
+      "before": ["<leader>", "R"],
+      "commands": ["workbench.action.reloadWindow"]
+    },
+    {
+      "before": ["<leader>", "p", "k"],
+      "commands": ["workbench.action.openGlobalKeybindings"]
+    },
+    {
+      "before": ["<leader>", "w", "|"],
+      "commands": ["workbench.action.splitEditorRight"]
+    },
+    {
+      "before": ["<leader>", "w", "-"],
+      "commands": ["workbench.action.splitEditorDown"]
+    },
+    {
+      "before": ["<leader>", "w", "="],
+      "commands": ["workbench.action.evenEditorWidths"]
+    },
+    {
+      "before": ["<leader>", "w", "x"],
+      "commands": ["workbench.action.closeGroup"]
+    },
+    {
+      "before": ["<leader>", "w", "z"],
+      "commands": ["workbench.action.toggleMaximizeEditorGroup"]
+    },
+    { "before": ["<leader>", "g", "g"], "commands": ["workbench.view.scm"] },
+    { "before": ["<leader>", "g", "d"], "commands": ["git.openChange"] },
+    { "before": ["<leader>", "g", "c"], "commands": ["git.checkout"] },
+    {
+      "before": ["<leader>", "g", "b", "b"],
+      "commands": ["git.blame.toggleEditorDecoration"]
+    },
+    {
+      "before": ["<leader>", "g", "b", "l"],
+      "commands": ["git.blame.toggleStatusBarItem"]
+    }
+  ],
+  "vim.visualModeKeyBindingsNonRecursive": [
+    { "before": ["<leader>", "d"], "after": ["\"", "_", "d"] },
+    { "before": ["g", "h"], "commands": ["git.stageSelectedRanges"] },
+    { "before": ["g", "H"], "commands": ["git.revertSelectedRanges"] },
+    { "before": ["g", "r", "a"], "commands": ["editor.action.quickFix"] },
+    { "before": ["s", "a"], "after": ["S"] },
+    { "before": ["J"], "commands": ["editor.action.moveLinesDownAction"] },
+    { "before": ["K"], "commands": ["editor.action.moveLinesUpAction"] },
+    { "before": ["<"], "commands": ["editor.action.outdentLines"] },
+    { "before": [">"], "commands": ["editor.action.indentLines"] },
+    {
+      "before": ["<leader>", "f"],
+      "commands": ["editor.action.formatSelection"]
+    },
+    { "before": ["s", "j"], "commands": ["editor.action.joinLines"] }
+  ]
+}

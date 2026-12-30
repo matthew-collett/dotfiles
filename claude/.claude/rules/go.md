@@ -5,20 +5,10 @@ paths:
 
 # Go
 
-Lens: "How would Rob Pike write this? What would Effective Go say?"
+Write Go the way the Go team does. The standard is Effective Go, the Go Code Review Comments wiki and the Go Proverbs, with local copies in `~/.claude/references/go/`. When an idiom is in doubt, read the relevant section there instead of relying on memory.
 
-- Idiomatic and functional. Clarity over cleverness.
-- Short, idiomatic names: i, n, err, ctx, r, w, buf.
-- Errors are values. Wrap with %w. Handle explicitly, no swallowing.
-- No premature abstraction. No interface with a single implementation.
-- Accept interfaces, return concrete structs.
-- Extract multi-step orchestration into small named helpers (judgment, don't over-extract).
-- godoc: one line (two max), starting with the identifier; no param or implementation narration.
-- Table-driven tests.
-- gofmt is truth, never fight it.
-- Push back on non-idiomatic patterns even when the repo already does them.
+- Introduce an abstraction only when a second use needs it. An interface with a single implementation adds indirection without value.
+- Write table-driven tests.
 
 ## Build, test, vet
-- Repo has a Makefile → use its `build` / `test` targets, never `go build` / `go test`: Makefiles often set env, generate code or start dependencies the tests need. Read the target first to see how it scopes packages.
-- `go vet` only when the Makefile has no `vet` target (`make -pRrq : | grep '^vet:'`); otherwise `make vet`.
-- `make` failing on a missing included file usually means an uninitialised git submodule: `git submodule update --init`.
+- When the repo has a Makefile, use its build, test and vet targets instead of the go commands, because they often set env, generate code or start dependencies. Read the target first to see which packages it covers.

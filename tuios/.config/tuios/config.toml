@@ -1,0 +1,190 @@
+[appearance]
+theme = "theme"
+calm = false
+border_style = "rounded"
+shared_borders = true
+hide_window_buttons = true
+window_title_position = "hidden"
+border_focused_color = "bright_black"
+border_unfocused_color = "black"
+dim_unfocused = 65
+zoom_size = 100
+pane_overlays = true
+whichkey_position = "center"
+motion = "basic"
+animation_speed = 400
+show_ram = true
+dock_pill_caps = false
+dockbar_position = "bottom"
+dock_compact = true
+dock_mode_pill = "input"
+dock_mode_split_letter = false
+glyphs = "default"
+prefix_repeat_time = 1000
+
+[appearance.selection]
+bg = "bright_black"
+cursor_bg = "white"
+cursor_fg = "black"
+match_bg = "bright_yellow"
+match_fg = "black"
+search_bg = "yellow"
+search_fg = "black"
+
+[appearance.sidebar]
+enabled = false
+header_style = "icon"
+
+[daemon]
+resume_agents = "auto"
+persist_scrollback_lines = 10000
+
+[dock]
+left = ["mode", "workspaces"]
+center = ["windows"]
+right = ["copy-help", "ram", "session", "notifications"]
+
+[dock.session]
+fg = "black"
+bg = "cyan"
+
+[dock.tabs]
+style = "flat"
+separator = "|"
+caps = false
+show_add = false
+
+[hooks]
+# derive tuios palette from Ghostty
+after-attach = [
+  "ghostty +show-config --changes-only=false | tuios import-theme /dev/stdin --name palette",
+]
+
+[keybindings.global]
+command_palette = ["super+p"]
+launcher = []
+
+[keybindings.prefix_mode]
+switch_workspace_1 = ["1"]
+switch_workspace_2 = ["2"]
+switch_workspace_3 = ["3"]
+switch_workspace_4 = ["4"]
+switch_workspace_5 = ["5"]
+switch_workspace_6 = ["6"]
+switch_workspace_7 = ["7"]
+switch_workspace_8 = ["8"]
+switch_workspace_9 = ["9"]
+move_and_follow_1 = ["shift+1"]
+move_and_follow_2 = ["shift+2"]
+move_and_follow_3 = ["shift+3"]
+move_and_follow_4 = ["shift+4"]
+move_and_follow_5 = ["shift+5"]
+move_and_follow_6 = ["shift+6"]
+move_and_follow_7 = ["shift+7"]
+move_and_follow_8 = ["shift+8"]
+# no 9: shift+9 is ( for previous session
+terminal_focus_left = ["h", "left"]
+focus_down = ["j", "down"]
+focus_up = ["k", "up"]
+terminal_focus_right = ["l", "right"]
+swap_left = ["H"]
+swap_down = ["J"]
+swap_up = ["K"]
+swap_right = ["L"]
+resize_master_shrink = ["<"]
+resize_master_grow = [">"]
+resize_height_shrink = ["{"]
+resize_height_grow = ["}"]
+prefix_select_1 = []
+prefix_select_2 = []
+prefix_select_3 = []
+prefix_select_4 = []
+prefix_select_5 = []
+prefix_select_6 = []
+prefix_select_7 = []
+prefix_select_8 = []
+prefix_select_9 = []
+choose_buffer = []
+prefix_jump_notif = []
+prefix_keybinds = []
+next_agent = []
+prefix_toggle_other_rail = []
+prefix_layout = []
+prefix_last_message = []
+prefix_agents_settings = []
+prefix_close_session = []
+
+[keybindings.terminal_mode]
+terminal_focus_left = []
+focus_down = []
+focus_up = []
+terminal_focus_right = []
+terminal_next_window = []
+terminal_prev_window = []
+terminal_exit_mode = []
+pick_path = []
+
+[keybindings.window_management]
+next_agent = []
+prev_agent = []
+next_session = []
+prev_session = []
+
+[keybindings.workspaces]
+switch_workspace_1 = []
+switch_workspace_2 = []
+switch_workspace_3 = []
+switch_workspace_4 = []
+switch_workspace_5 = []
+switch_workspace_6 = []
+switch_workspace_7 = []
+switch_workspace_8 = []
+switch_workspace_9 = []
+move_and_follow_1 = []
+move_and_follow_2 = []
+move_and_follow_3 = []
+move_and_follow_4 = []
+move_and_follow_5 = []
+move_and_follow_6 = []
+move_and_follow_7 = []
+move_and_follow_8 = []
+move_and_follow_9 = []
+send_to_workspace_1 = []
+send_to_workspace_2 = []
+send_to_workspace_3 = []
+send_to_workspace_4 = []
+send_to_workspace_5 = []
+send_to_workspace_6 = []
+send_to_workspace_7 = []
+send_to_workspace_8 = []
+send_to_workspace_9 = []
+
+[[keybindings.command]]
+key = "prefix+N"
+command = "bash ~/.config/tuios/task.sh new"
+description = "New task"
+
+[[keybindings.command]]
+key = "prefix+A"
+command = "bash ~/.config/tuios/task.sh add"
+description = "Add a repo to this task"
+
+[[keybindings.command]]
+key = "prefix+X"
+command = "bash ~/.config/tuios/task.sh close"
+description = "Close task (removes its worktrees)"
+
+[motion]
+workspace = "none"
+layout = "off"
+
+[spotlight]
+enabled = false
+
+[startup]
+tiled = true
+daemon = true
+open_default_window = true
+
+[workspaces]
+new_window_when_empty = true

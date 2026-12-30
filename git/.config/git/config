@@ -1,0 +1,42 @@
+[init]
+	defaultBranch = main
+[user]
+	useConfigOnly = true
+[core]
+	editor = nvim
+	autocrlf = input
+	pager = delta
+	untrackedCache = true
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	dark = true
+	line-numbers = true
+	syntax-theme = ansi
+	commit-decoration-style = blue ol
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[branch]
+	sort = -committerdate
+[help]
+	autocorrect = prompt
+[log]
+	date = auto:human
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[include]
+	path = ~/.gitconfig.local

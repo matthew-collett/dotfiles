@@ -1,0 +1,9 @@
+{
+  "id": "theme",
+  "base": "palette",
+  "chrome": {
+    "accent": "white",
+    "accent_bright": "white",
+    "success": "cyan"
+  }
+}

@@ -3,20 +3,37 @@
   display: none !important;
 }
 
-/* hide the sync status icon in the status bar */
-.status-bar-item.plugin-sync {
+/* hide the backlinks, properties and editing mode items in the status bar */
+.status-bar-item.plugin-backlink,
+.status-bar-item.plugin-properties,
+.status-bar-item.plugin-editor-status {
   display: none !important;
 }
 
-/* hide the backlinks counter in the status bar */
-.status-bar-item.plugin-backlink {
-  display: none !important;
+/* status bar spans the full width, like nvim's lualine */
+.status-bar {
+  --status-bar-font-size: var(--font-ui-small);
+  inset-inline-start: 0;
+  width: 100%;
+  border-radius: 0;
+  border-width: var(--border-width) 0 0 0;
+}
+
+/* vim mode on the far left, like lualine */
+.status-bar-item.vimrc-support-vim-mode {
+  order: -1;
+  margin-inline-end: auto;
+  font-weight: bold;
+}
+
+/* | between word and character counts, like lualine's separators */
+.plugin-word-count .status-bar-item-segment + .status-bar-item-segment::before {
+  content: "|";
+  margin-inline-end: var(--size-4-2);
 }
 
 /* hide the reading/edit view toggle top right */
-.view-action[aria-label*="view" i],
-.view-action[aria-label*="reading" i],
-.view-action[aria-label*="editing" i] {
+.view-action[aria-label^="Current view"] {
   display: none !important;
 }
 
@@ -32,5 +49,17 @@
 
 /* hide the navbar top left above file explorer */
 .nav-buttons-container {
+  display: none !important;
+}
+
+/* review callout marks a plan slice that is implemented but still being iterated on */
+.callout[data-callout="review"] {
+  --callout-color: 244, 191, 117;
+  --callout-icon: lucide-eye;
+}
+
+/* hide the tab bar, since notes open in place like nvim and VSCodium */
+.mod-root .workspace-tab-header-container-inner,
+.mod-root .workspace-tab-header-new-tab {
   display: none !important;
 }

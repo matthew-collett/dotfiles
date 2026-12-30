@@ -1,0 +1,6 @@
+[misc]
+# brew owns uv and claude code. i manage the rest
+disable = ["system", "containers", "uv", "claude_code", "git_repos"]
+
+[brew]
+greedy_auto_updates = true

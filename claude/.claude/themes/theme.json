@@ -1,0 +1,10 @@
+{
+  "name": "Theme",
+  "base": "dark-ansi",
+  "overrides": {
+    "inactive": "ansi:blackBright",
+    "promptBorder": "ansi:blackBright",
+    "userMessageBackground": "ansi:black",
+    "selectionBg": "ansi:blackBright"
+  }
+}

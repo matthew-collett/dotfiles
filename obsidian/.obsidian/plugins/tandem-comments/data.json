@@ -1,0 +1,24 @@
+{
+  "settingsVersion": 1,
+  "highlightColor": "#f4bf75",
+  "highlightOpacity": 30,
+  "colorAuthorNames": true,
+  "showResolvedByDefault": false,
+  "resolveBehavior": "remove",
+  "sidebarSortOrder": "document",
+  "submitShortcut": "enter",
+  "mentionNames": "",
+  "timestampDisplay": "relative",
+  "confirmDestructiveActions": true,
+  "showReadingViewIndicator": true,
+  "schemaHint": false,
+  "copyIncludeQuote": true,
+  "exportNameTemplate": "{{filename}} – Comments",
+  "exportScope": "all",
+  "exportDestination": "source",
+  "exportFolder": "",
+  "authorColorOverrides": {
+    "mjc": "#88afa2",
+    "Claude": "#aa759f"
+  }
+}

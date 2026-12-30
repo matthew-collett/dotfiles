@@ -1,6 +1,6 @@
 .claude
-.omc
 !claude/.claude
 *.local
 **.local.*
 **.generated.*
+*.vsix

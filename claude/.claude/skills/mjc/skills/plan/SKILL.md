@@ -1,57 +1,91 @@
 ---
 name: plan
-description: Write an implementation plan. Use when I say "plan this", "make a plan", or similar.
-disable-model-invocation: true
+description: Use for my task plans in the Obsidian vault, to interview me and write a task's plans, work my comments in them, or implement a plan's next slice.
+argument-hint: "[KEY | implement]"
 ---
 
-Read `~/.claude/mjc.config.local.json` first for `dirs.plans` and `tracker`. Missing → stop, say
-it doesn't exist, ask me to create it. State the plans dir you resolved before writing.
+## Modes
+1. A new task - interview me then write the task definition and one plan per repo.
+2. An existing task - iterate on the existing plan with comments.
+3. Implementation - implement the plan's next slice.
 
-Write the plan to `<dirs.plans>/<repo>/<date>-<name>.md`, lowercase kebab except the ticket key,
-which stays exactly as I gave it:
-- `<repo>`: the repo the work targets, infer from what I'm planning; ask if ambiguous.
-- `<date>`: today (`date +%F`).
-- `<name>`: the ticket key verbatim + a short kebab slug when a tracker's set, else just a short slug.
-  I name the ticket; if a tracker's set and I didn't give a key, ask for it.
+## Interview
+Read the code before asking anything. Then ask one question at a time, and only when the answer changes what gets built:
+- Ask open questions until you know what I want and why.
+- Once a decision has nameable choices, give their tradeoffs and your recommendation.
+- State your assumptions, and challenge my request where it's weak. Don't agree by default.
 
-Exactly one plan per repo per task: all of a task's work in a repo goes in that repo's single plan,
-however separable it seems. Cross-repo work: one plan per repo, each under its own
-`<dirs.plans>/<repo>/`, never one combined file. Each opens with a one-line `Scope:` note
-cross-referencing the sibling plans.
+## Where plans go
+Each task gets a folder `<vault>/plans/<KEY>/` with its task definition, `<KEY>.md`, and one plan per repo, `<repo>.md`. KEY is the ticket key, or a short slug when there's no ticket.
 
-If the file already exists, append `-2`/`-3`, never clobber a past plan. Print the full path(s)
-when done. Touch only the plan file(s) for this request.
+## Task definition
+    ---
+    title: <the task, in a short phrase>
+    ticket: <KEY, left out without a ticket>
+    created: <YYYY-MM-DD>
+    ---
+    ## Goal
+    <what this delivers and why. 1-2 sentences.>
 
-## Skeleton, every plan follows this
-    # <title>
-    ## Open questions   (your @ai questions for me; "none" when empty)
-    ## Approach         (2–4 decisions, each one line + its tradeoff)
-    ## New files        (full path + complete contents)
-    ## Changed files    (changed fn = full-function diff; new = complete block)
-    ## Tests            (what to test + how)
-    ## Sequencing       (ordered implement steps)
+    ## Out of scope
+    - <what this work deliberately leaves alone>
 
-## Content rules
-- Every fenced block has its own label line directly above it: the repo-relative path in
-  backticks, then what the block is, e.g. `collector/main.go`, `run`: or `internal/x/y.go`, new
-  function below `Z`:. Repeat the path on every block, even several in a row from one file; a
-  block never inherits its file from an earlier label. New file or new function → complete
-  contents in a language-fenced block (```go, ```ts), no diff. Changed function → the ENTIRE
-  function as one ```diff block: every line shown, only changed lines prefixed +/-. Never ellipsis.
-- The plan holds only final decisions and the code, not your thought process. Reason and read the
-  code first; don't explain what you considered or ruled out. Output, not narrative.
-- One line + tradeoff per decision. Minimal markdown, no bold/italic, no nested bullets, no headers
-  beyond the skeleton. Plain lines + fenced code.
-- Never hard-wrap prose. One line per paragraph. Fenced and indented blocks keep their line breaks.
+    ## Design questions
+    - **<each interview question>**
+    	- <my answer and justification>
 
-## Markers (async notes in the plan; both block implementation)
-- `@me <note>` = my note to you; you resolve it. Decide, apply it to the plan, delete the line, and
-  say what you did in chat. If you can't call it, leave it and ask me.
-- `@ai <note>` = your note to me; I resolve it, never you. Surface it and wait; list open ones under
-  Open questions. Once I answer (in chat or by editing the line), fold it in and delete it.
-- Markers sit at line start; separate consecutive ones with a blank line so each renders on its own.
+    ## Contract
+    <only when repos depend on each other: include the shared interface as code, and whether the dependency should be merged before testing, or tested on branches before merging>
 
-## Rules
-- Plan only. Do NOT write, edit, or run real code until I explicitly approve. "Looks good"/"ok" is
-  NOT approval, ask.
-- Never implement while any `@me` or `@ai` marker remains.
+    ## Plans
+    ![[plans.base#plans]]
+
+## Plan
+    ## Approach
+    <the approach, why, and the existing code it follows, with paths>
+
+    ## Review focus
+    - <an input or failure mode the tests don't cover, and the behaviour we decided for it>
+
+    ## Slices
+    > [!todo]+ 1. <Slice name>
+    > <one sentence on what the slice changes>
+    > - Depends on
+    > 	- <what outside this repo must be ready first, left out when nothing>
+    > - Files
+    > 	- `+ <added path>`, `~ <modified path>` or `- <deleted path>`
+    > - Interfaces
+    > 	<signatures and types added or changed, as a code block>
+    > - Tests
+    > 	- `<TestName>`: <the behaviour it checks>
+    > - Check
+    > 	- <commands or things to check along with what passing looks like>
+
+## Content
+- A plan describes what to build and why, not the code itself. The one exception is logic that the function signatures and test names don't make obvious, like a tricky algorithm, which can be written out.
+- Tests check what the code does from the outside, not how it does it. Only fake things outside the code itself, and skip tests for trivial code.
+- Each slice is a working and tested increment. The diff reads in one sitting.
+- Updating a dependency on another repo's change is its own slice.
+
+## Comments
+Address every open comment in the task's files following `~/.claude/references/review.md`.
+
+## Implementation
+Find the plan from the branch name, which gives the key and repo. Read it and its task definition. Stop and tell me why if:
+- any comment is waiting on you
+- `git status` isn't clean
+
+The next slice is the first `todo` one. If it depends on something that isn't ready yet:
+- when you can check it, wait in the background and continue once it's ready
+- otherwise, ask me through tuios's Inbox and stop
+
+Then implement the slice:
+1. Write its tests and show they fail.
+2. Write the code until they pass, and run its check.
+3. Change its callout from `todo` to `review`.
+4. Stop and tell me what changed and what to look at closely in the diff.
+
+Then:
+- When I say to move on, change the slice's callout from `review` to `done` and start the next one.
+- If the code doesn't match the plan, stop and ask, then update the remaining slices.
+- If the contract needs to change, stop and ask, then update the task definition and tell the other repos' agents.

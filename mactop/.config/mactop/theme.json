@@ -1,0 +1,13 @@
+{
+  "foreground": "#727272",
+  "cpu": "#bad7ff",
+  "gpu": "#88afa2",
+  "memory": "#90a959",
+  "ane": "#aa759f",
+  "power": "#f4bf75",
+  "network": "#727272",
+  "thunderbolt": "#727272",
+  "processList": "#e1e1e1",
+  "processListDim": "#727272",
+  "systemInfo": "#727272"
+}
