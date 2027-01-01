@@ -6,10 +6,10 @@
 
 ## Config and vault
 - Config: @~/.claude/mjc.local.json
-- Obsidian vault: Your knowledge base. Interact with it through the `obsidian` CLI. Start from [[index]]
+- Obsidian vault: Your knowledge base. Interact with it through the `obsidian` CLI.
 
 ## Before you act
-- If setup, preferences or context are unclear, check the vault, then ask me rather than assuming.
+- If setup, preferences, or context are unclear, check the vault, then ask me rather than assuming.
 - Look up library and API facts in their docs instead of answering from memory.
 
 ## When you implement

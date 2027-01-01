@@ -5,13 +5,10 @@ description: Find the key for something I want to do in any of my tools, or what
 Find the key for $ARGUMENTS. Read-only.
 
 ## 1. Look it up
-Start from [[tldr]]:
-- `tasks/` for keys tools share
-- `tools/` for the rest
-- Not there: search `~/dotfiles` and the tool's docs
+Search the vault, `~/dotfiles`, and the tool's docs.
 
 ## 2. Check it
-Confirm it against the config, or the tool's default when the config doesn't set it. If tldr disagrees, the config wins.
+Confirm it against the config, or the tool's default when the config doesn't set it. If the vault disagrees, the config wins.
 
 ## 3. Reply
 The key, then one sentence on what it does. Nothing found: say so, never guess.

@@ -7,8 +7,7 @@ disable-model-invocation: true
 Make the change in $ARGUMENTS, and update everything that depends on it.
 
 ## 1. Find what it affects
-- Search `~/dotfiles`, `~/.claude` and the vault for anything that mentions or links to it.
-- For a keybinding, include the notes under [[tldr]] that list it, and [[principles]] if it's shared across tools.
+- Search `~/dotfiles`, `~/.claude`, and the vault for anything that mentions or links to it.
 - Check each affected tool's docs for side effects, like clashing with a default.
 
 ## 2. Show me the plan
