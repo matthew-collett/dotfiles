@@ -24,9 +24,8 @@ case $1 in
     main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
     repo=$(pick "$(dirname "$main")")
     add_worktree "$repo" "$TUIOS_SESSION"
-    set -- "$root/$TUIOS_SESSION"/*
-    tuios new-window --workspace $# --cwd "$wt"
-    tuios select-workspace $#
+    ws=$(tuios new-window --workspace new --cwd "$wt" --json | jq -r .workspace)
+    tuios select-workspace "$ws"
     ;;
   close)
     read -rp "Close $TUIOS_SESSION? [y/N] " answer
