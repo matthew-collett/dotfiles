@@ -1,5 +1,6 @@
 brew "atuin"
 brew "awscli"
+brew "bash"
 brew "bat"
 brew "colima"
 brew "docker"

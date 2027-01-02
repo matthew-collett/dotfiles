@@ -43,7 +43,7 @@ level() {
 
 out=
 [[ -n $mode ]] && out+=$'\e[1;37m'"$mode$reset$dim | "
-out+="$fg${dir/#$HOME/~}"
+out+="$fg${dir/#$HOME/"~"}"
 
 git=$(starship module git_branch --path "$dir")$(starship module git_status --path "$dir")
 [[ -n $git ]] && out+="$dim |$git"

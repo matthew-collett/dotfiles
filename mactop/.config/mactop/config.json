@@ -1,5 +1,18 @@
 {
   "default_layout": "compact",
-  "theme": "red",
-  "sort_reverse": false
+  "theme": "#727272",
+  "sort_reverse": false,
+  "custom_theme": {
+    "foreground": "#727272",
+    "cpu": "#bad7ff",
+    "gpu": "#88afa2",
+    "memory": "#90a959",
+    "ane": "#aa759f",
+    "network": "#727272",
+    "power": "#f4bf75",
+    "thunderbolt": "#727272",
+    "processList": "#e1e1e1",
+    "processListDim": "#727272",
+    "systemInfo": "#727272"
+  }
 }

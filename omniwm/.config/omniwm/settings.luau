@@ -98,6 +98,7 @@ local settings: OmniWMSettings = {
     },
     general = {
         animationsEnabled = false,
+        defaultLayoutType = "niri",
         hyperKeyModifiers = "Control+Option+Command", -- match raycast's hyper key
         ipcEnabled = true,
         tileSettingsWindow = true,
@@ -167,7 +168,7 @@ local settings: OmniWMSettings = {
         {
             displayName = "T",
             id = "19B4A9BF-9006-4A42-B101-B2EC07442F6B",
-            layoutType = "niri",
+            layoutType = "default",
             monitorAssignment = {
                 type = "main",
             },
@@ -176,7 +177,7 @@ local settings: OmniWMSettings = {
         {
             displayName = "F",
             id = "7B2A555D-7FCD-4EFA-BDF0-5C804BBE95CD",
-            layoutType = "niri",
+            layoutType = "default",
             monitorAssignment = {
                 type = "main",
             },
@@ -185,7 +186,7 @@ local settings: OmniWMSettings = {
         {
             displayName = "N",
             id = "59643DAF-F5CC-4EE7-A352-31E7CA21D4AD",
-            layoutType = "niri",
+            layoutType = "default",
             monitorAssignment = {
                 type = "main",
             },
@@ -194,7 +195,7 @@ local settings: OmniWMSettings = {
         {
             displayName = "V",
             id = "0350AB7D-4DFF-4A48-A878-7E13D0E33DB2",
-            layoutType = "niri",
+            layoutType = "default",
             monitorAssignment = {
                 type = "main",
             },
@@ -203,7 +204,7 @@ local settings: OmniWMSettings = {
         {
             displayName = "M",
             id = "58A465A8-C253-437D-8594-67E3697E6B5A",
-            layoutType = "dwindle",
+            layoutType = "default",
             monitorAssignment = {
                 type = "secondary",
             },
